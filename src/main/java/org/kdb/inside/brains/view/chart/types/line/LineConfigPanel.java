@@ -2,7 +2,6 @@ package org.kdb.inside.brains.view.chart.types.line;
 
 import com.intellij.icons.AllIcons;
 import com.intellij.openapi.actionSystem.AnActionEvent;
-import com.intellij.openapi.externalSystem.util.ExternalSystemBundle;
 import com.intellij.openapi.ui.ComboBox;
 import com.intellij.openapi.ui.ComboBoxTableRenderer;
 import com.intellij.ui.*;
@@ -556,7 +555,7 @@ public class LineConfigPanel extends JPanel {
 
     private class SelectAllValues extends EdtAction {
         SelectAllValues() {
-            super(ExternalSystemBundle.messagePointer("action.text.select.all"), AllIcons.Actions.Selectall);
+            super("Select All", AllIcons.Actions.Selectall);
         }
 
         @Override
@@ -575,7 +574,7 @@ public class LineConfigPanel extends JPanel {
 
     private class UnselectAllValues extends EdtAction {
         UnselectAllValues() {
-            super(ExternalSystemBundle.messagePointer("action.text.unselect.all"), AllIcons.Actions.Unselectall);
+            super("Unselect All", AllIcons.Actions.Unselectall);
         }
 
         @Override
@@ -590,7 +589,7 @@ public class LineConfigPanel extends JPanel {
 
     private class SelectAllExpansions extends EdtAction {
         SelectAllExpansions() {
-            super(ExternalSystemBundle.messagePointer("action.text.select.all"), AllIcons.Actions.Selectall);
+            super("Select All", AllIcons.Actions.Selectall);
         }
 
         @Override
@@ -605,7 +604,7 @@ public class LineConfigPanel extends JPanel {
 
     private class UnselectAllExpansions extends EdtAction {
         UnselectAllExpansions() {
-            super(ExternalSystemBundle.messagePointer("action.text.unselect.all"), AllIcons.Actions.Unselectall);
+            super("Unselect All", AllIcons.Actions.Unselectall);
         }
 
         @Override

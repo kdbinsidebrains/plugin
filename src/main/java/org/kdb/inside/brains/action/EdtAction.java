@@ -25,6 +25,10 @@ public abstract class EdtAction extends DumbAwareAction {
         super(dynamicText);
     }
 
+    public EdtAction(@Nullable @NlsActions.ActionText String text, @Nullable Icon icon) {
+        this(text, null, icon);
+    }
+
     public EdtAction(@Nullable @NlsActions.ActionText String text, @Nullable @NlsActions.ActionDescription String description, @Nullable Icon icon) {
         super(text, description, icon);
     }
@@ -36,6 +40,7 @@ public abstract class EdtAction extends DumbAwareAction {
     public EdtAction(@NotNull Supplier<@NlsActions.ActionText String> dynamicText, @Nullable Icon icon) {
         super(dynamicText, icon);
     }
+
 
     @Override
     public @NotNull ActionUpdateThread getActionUpdateThread() {
