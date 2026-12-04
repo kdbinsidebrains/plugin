@@ -1,12 +1,12 @@
 package org.kdb.inside.brains.view.treeview.tree;
 
+import com.intellij.find.FindBundle;
 import com.intellij.find.FindModel;
 import com.intellij.find.SearchReplaceComponent;
 import com.intellij.find.editorHeaderActions.*;
-import com.intellij.openapi.actionSystem.ActionUpdateThread;
-import com.intellij.openapi.actionSystem.AnActionEvent;
-import com.intellij.openapi.actionSystem.Presentation;
-import com.intellij.openapi.actionSystem.Separator;
+import com.intellij.icons.AllIcons;
+import com.intellij.openapi.actionSystem.*;
+import com.intellij.openapi.actionSystem.ex.ActionUtil;
 import com.intellij.openapi.actionSystem.ex.CustomComponentAction;
 import com.intellij.openapi.application.ApplicationBundle;
 import com.intellij.openapi.project.DumbAwareAction;
@@ -244,9 +244,15 @@ public class InstancesSearchSession extends QSearchSession {
     }
 
     @NotNull
-    private ShowFilterPopupGroup createFilterGroup() {
-        final ShowFilterPopupGroup g = new ShowFilterPopupGroup();
-        g.removeAll();
+    private DefaultActionGroup createFilterGroup() {
+        final DefaultActionGroup g = new DefaultActionGroup();
+        g.setPopup(true);
+
+        final Presentation t = g.getTemplatePresentation();
+        t.setText(FindBundle.message("find.popup.show.filter.popup"));
+        t.setIcon(AllIcons.General.Filter);
+        t.putClientProperty(ActionUtil.HIDE_DROPDOWN_ICON, Boolean.TRUE);
+
         g.add(new ToggleAnywhereAction());
         for (FilterContext value : FilterContext.VALUES) {
             g.add(new ToggleCustomContextAction(value));
