@@ -1,6 +1,5 @@
 package org.kdb.inside.brains.view.treeview.tree;
 
-import com.intellij.find.FindBundle;
 import com.intellij.find.FindModel;
 import com.intellij.find.SearchReplaceComponent;
 import com.intellij.find.editorHeaderActions.*;
@@ -249,7 +248,7 @@ public class InstancesSearchSession extends QSearchSession {
         g.setPopup(true);
 
         final Presentation t = g.getTemplatePresentation();
-        t.setText(FindBundle.message("find.popup.show.filter.popup"));
+        t.setText("Filter Search Results");
         t.setIcon(AllIcons.General.Filter);
         t.putClientProperty(ActionUtil.HIDE_DROPDOWN_ICON, Boolean.TRUE);
 
